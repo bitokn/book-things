@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Things — Compare Extracted Texts Without PDF Noise</title>
+    <meta
+      name="description"
+      content="Compare two versions of an extracted text right in your browser. Automatically separate major structural changes and vocabulary edits from punctuation tweaks and PDF extraction noise."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c5c'/%3E%3Ctext x='16' y='23' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='20'%3E%C2%A7%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brand-link">
+          <span class="brand-mark" aria-hidden="true">§</span>
+          <span class="brand-name">book-things</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#workspace">Compare</a>
+          <a href="#how-it-works">How it works</a>
+          <a
+            href="https://github.com/bitokn/book-things"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-github"
+            id="github-link"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-inner">
+          <p class="hero-eyebrow">Edition &amp; PDF-Extraction Diff Tool</p>
+          <h1 id="hero-heading">
+            Two versions of the same text? See exactly what changed — and what is just PDF extraction noise.
+          </h1>
+          <p class="hero-subtitle">
+            Drop in two <code>.txt</code> exports or paste passages directly. Page numbers, running headers, broken hyphenation, and missing ligatures are filtered automatically so real structural rewrites and word-choice edits stand out.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-sample-btn">
+              Try Sample Texts in One Click
+            </button>
+            <a href="#workspace" class="btn btn-secondary btn-lg" id="hero-upload-link">
+              Compare Your Own Texts
+            </a>
+          </div>
+
+          <p class="privacy-note" id="privacy-banner">
+            <svg class="privacy-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>
+              <strong>100% client-side &amp; private.</strong> Everything runs locally in your browser — nothing you upload or paste ever leaves your machine. No account or sign-in required.
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <!-- Input Workspace -->
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-heading">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <h2 id="workspace-heading">1. Add Your Two Texts</h2>
+              <p class="section-desc">
+                Upload <code>.txt</code> files, drag and drop them onto either box, or paste text directly.
+              </p>
+            </div>
+            <div class="workspace-quick-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="load-sample-btn">
+                Load sample texts
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="swap-texts-btn">
+                Swap A &harr; B
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-both-btn">
+                Clear both
+              </button>
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <!-- Version A -->
+            <div class="text-panel" id="dropzone-a" data-side="a">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="side-tag side-tag-a">Version A</span>
+                  <input
+                    type="text"
+                    id="label-a"
+                    class="label-input"
+                    value="version_a.txt"
+                    aria-label="Version A filename or label"
+                  />
+                </div>
+                <div class="panel-actions">
+                  <label class="btn btn-outline btn-xs file-upload-label" for="file-input-a">
+                    Upload .txt
+                  </label>
+                  <input
+                    type="file"
+                    id="file-input-a"
+                    accept=".txt,.md,.text,text/plain"
+                    class="sr-only"
+                  />
+                  <button type="button" class="btn-icon" id="clear-a-btn" title="Clear Version A">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="text-a"
+                class="text-input"
+                rows="11"
+                spellcheck="false"
+                placeholder="Paste Version A here, or drag and drop a .txt file onto this box..."
+                aria-label="Version A text content"
+              ></textarea>
+              <div class="panel-footer">
+                <span class="drop-hint">Drop a <code>.txt</code> file anywhere in this box</span>
+                <span class="word-counter" id="count-a">0 words</span>
+              </div>
+            </div>
+
+            <!-- Version B -->
+            <div class="text-panel" id="dropzone-b" data-side="b">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <span class="side-tag side-tag-b">Version B</span>
+                  <input
+                    type="text"
+                    id="label-b"
+                    class="label-input"
+                    value="version_b.txt"
+                    aria-label="Version B filename or label"
+                  />
+                </div>
+                <div class="panel-actions">
+                  <label class="btn btn-outline btn-xs file-upload-label" for="file-input-b">
+                    Upload .txt
+                  </label>
+                  <input
+                    type="file"
+                    id="file-input-b"
+                    accept=".txt,.md,.text,text/plain"
+                    class="sr-only"
+                  />
+                  <button type="button" class="btn-icon" id="clear-b-btn" title="Clear Version B">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="text-b"
+                class="text-input"
+                rows="11"
+                spellcheck="false"
+                placeholder="Paste Version B here, or drag and drop a .txt file onto this box..."
+                aria-label="Version B text content"
+              ></textarea>
+              <div class="panel-footer">
+                <span class="drop-hint">Drop a <code>.txt</code> file anywhere in this box</span>
+                <span class="word-counter" id="count-b">0 words</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Bar -->
+          <div class="controls-bar" aria-label="Comparison settings">
+            <div class="controls-main">
+              <div class="control-group">
+                <label for="opt-mode">Display Mode</label>
+                <select id="opt-mode" class="control-select">
+                  <option value="all" selected>All (Major + Vocab)</option>
+                  <option value="major">Major structural only</option>
+                  <option value="vocab">Vocabulary edits only</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="opt-min-words">Min words for Major</label>
+                <input
+                  type="number"
+                  id="opt-min-words"
+                  class="control-number"
+                  min="2"
+                  max="200"
+                  value="10"
+                />
+              </div>
+
+              <label class="toggle-control" for="opt-show-artifacts">
+                <input type="checkbox" id="opt-show-artifacts" checked />
+                <span>Show punctuation &amp; artifacts</span>
+              </label>
+
+              <div class="controls-cta">
+                <button type="button" class="btn btn-primary" id="compare-btn">
+                  Compare Texts
+                </button>
+              </div>
+            </div>
+
+            <details class="advanced-options">
+              <summary>Advanced options (stop-word coalescing, context window, long-hunk folding)</summary>
+              <div class="advanced-grid">
+                <label class="toggle-control" for="opt-coalesce">
+                  <input type="checkbox" id="opt-coalesce" checked />
+                  <span>Coalesce edits bridged by trivial stop words (e.g. &ldquo;of&rdquo;, &ldquo;the&rdquo;)</span>
+                </label>
+
+                <div class="control-group control-inline">
+                  <label for="opt-context">Context words</label>
+                  <input
+                    type="number"
+                    id="opt-context"
+                    class="control-number"
+                    min="0"
+                    max="30"
+                    value="6"
+                  />
+                </div>
+
+                <div class="control-group control-inline">
+                  <label for="opt-max-diff-words">Collapse hunks over (words, 0 = off)</label>
+                  <input
+                    type="number"
+                    id="opt-max-diff-words"
+                    class="control-number"
+                    min="0"
+                    max="500"
+                    value="60"
+                  />
+                </div>
+              </div>
+            </details>
+          </div>
+          <p class="live-hint" id="live-status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="results-section" aria-labelledby="results-heading">
+        <div class="container">
+          <div class="results-header">
+            <div>
+              <h2 id="results-heading">2. Comparison Results</h2>
+              <p class="results-meta" id="results-meta"></p>
+            </div>
+            <div class="export-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="export-md-btn">
+                Download Markdown (.md)
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="export-txt-btn">
+                Download Text (.txt)
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-summary-btn">
+                Copy Summary
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Category Cards -->
+          <div class="summary-grid" id="summary-grid"></div>
+
+          <!-- Filter & View Toolbar -->
+          <div class="results-toolbar">
+            <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter by category"></div>
+            <div class="view-switcher" role="group" aria-label="Diff display layout">
+              <button type="button" class="view-btn active" id="view-side-btn" data-view="side-by-side">
+                Side-by-Side
+              </button>
+              <button type="button" class="view-btn" id="view-inline-btn" data-view="inline">
+                Inline Highlighted
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Results Container -->
+          <div id="results-body"></div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="explainer-section" id="how-it-works" aria-labelledby="explainer-heading">
+        <div class="container">
+          <h2 id="explainer-heading">How the 4-Category Pipeline Works</h2>
+          <p class="section-desc">
+            A faithful browser port of <code>compare_extracted_texts.py</code>: cleans layout noise first, runs word-level sequence matching, coalesces stop-word bridges, reconciles transposed paragraphs, and sorts every difference into four clear buckets.
+          </p>
+          <div class="category-guide">
+            <article class="guide-item">
+              <span class="guide-num cat-major">01</span>
+              <h3>Major Structural Changes</h3>
+              <p>
+                Multi-word additions, deletions, paragraph rewrites (default &ge; 10 words), and paragraphs moved across tables or page floats with inner wording changes highlighted.
+              </p>
+            </article>
+            <article class="guide-item">
+              <span class="guide-num cat-vocab">02</span>
+              <h3>Vocabulary Edits</h3>
+              <p>
+                Targeted 1-to-few word substitutions and phrasing tweaks such as &ldquo;outmaneuver&rdquo; &harr; &ldquo;outsmart&rdquo; or &ldquo;meticulous&rdquo; &harr; &ldquo;careful&rdquo;.
+              </p>
+            </article>
+            <article class="guide-item">
+              <span class="guide-num cat-punct">03</span>
+              <h3>Punctuation &amp; Spelling Tweaks</h3>
+              <p>
+                Differences where the underlying letters and digits match, such as commas vs. semicolons, exclamation marks, or hyphenation variations.
+              </p>
+            </article>
+            <article class="guide-item">
+              <span class="guide-num cat-artifact">04</span>
+              <h3>PDF Extraction Artifacts</h3>
+              <p>
+                Standalone page numbers, running headers, figure captions, photo credits, frequency-table keys, broken line-end hyphens, missing ligatures (<code>fi</code>, <code>fl</code>, <code>ffi</code>), and split words.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>book-things</strong> &mdash; Client-side web edition of
+          <code>compare_extracted_texts.py</code>.
+        </p>
+        <p class="footer-note">No backend, no uploads, no tracking.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
